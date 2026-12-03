@@ -1,0 +1,10 @@
+services:
+  temporal:
+    image: temporalio/auto-setup:1.25.2
+    container_name: hotel-comparator-temporal
+    ports:
+      - "7233:7233"
+      - "8233:8233"
+    environment:
+      - DB=sqlite
+    command: ["server", "start-dev", "--ip", "0.0.0.0", "--ui-port", "8233"]
